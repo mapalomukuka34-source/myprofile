@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>My Work | Portfolio</title>
+	<link rel="stylesheet" type="text/css" href="style.css">
+</head>
+<body>
+
+	<nav class="navbar">
+		<ul>
+			<li><a href="index.html">Home</a></li>
+			<li><a href="projects.html">Projects</a></li>
+			<li><a href="Contact.html">Contact</a></li>
+			<li><a href="about.html">About</a></li>
+		</ul>
+	</nav>
+
+	<main class="gallery-section">
+		<div class="gallery-header hidden">
+			<h1>Portfolio Showcase</h1>
+			<p>Explore a curated selection of full-stack engineering systems and strategic brand designs.</p>
+			
+			<div class="filter-buttons">
+				<button class="filter-btn active" data-target="all">All Work</button>
+				<button class="filter-btn" data-target="dev">Development</button>
+				<button class="filter-btn" data-target="design">Design & Branding</button>
+			</div>
+		</div>
+
+		<div class="gallery-container">
+			
+			<div class="project-card hidden" data-category="dev">
+				<div class="project-img placeholder-img">App Screenshot</div>
+				<div class="project-info">
+					<h3>Health System Management App</h3>
+					<p>A mobile cross-platform clock-in system engineered with React Native and Supabase featuring secure QR code scanning and real-time backend synchronization.</p>
+					<a href="#" class="btn-small">View Case Study</a>
+				</div>
+			</div>
+
+			<div class="project-card hidden" data-category="design">
+				<div class="project-img placeholder-img">Luanshya Squad Logo</div>
+				<div class="project-info">
+					<h3>Luanshya Fitness Squad</h3>
+					<p>Complete asset production and brand development. Engineered a cohesive identity spanning vector logos and physical merchandise apparel layouts.</p>
+					<a href="#" class="btn-small">View Gallery</a>
+				</div>
+			</div>
+
+			<div class="project-card hidden" data-category="dev">
+				<div class="project-img placeholder-img">Calculator Demo</div>
+				<div class="project-info">
+					<h3>Digital Calculator</h3>
+					<p>A clean, functional arithmetic utility engineered using vanilla JavaScript, CSS grid patterns, and state handling mechanisms.</p>
+					<a href="#" class="btn-small">Launch App</a>
+				</div>
+			</div>
+
+			<div class="project-card hidden" data-category="design">
+				<div class="project-img placeholder-img">Marathon Layout</div>
+				<div class="project-info">
+					<h3>Hold n Dodge Marathon</h3>
+					<p>High-end event asset design managing complex typography hierarchies and balanced vector configurations for promotional marketing arrays.</p>
+					<a href="#" class="btn-small">View Graphic</a>
+				</div>
+			</div>
+
+			<div class="project-card hidden" data-category="dev">
+				<div class="project-img placeholder-img">Form Layout</div>
+				<div class="project-info">
+					<h3>Secure Entry Component</h3>
+					<p>An integrated, highly responsive portal gateway optimized with procedural backend sanitation scripts using PHP and secure relational query setups.</p>
+					<a href="#" class="btn-small">Review Code</a>
+				</div>
+			</div>
+
+			<div class="project-card hidden" data-category="design">
+				<div class="project-img placeholder-img">Mashmawels Logo</div>
+				<div class="project-info">
+					<h3>Mashmawels Designs</h3>
+					<p>Visual identification system built from strict visual specifications for a modern fashion online establishment.</p>
+					<a href="#" class="btn-small">View Identity</a>
+				</div>
+			</div>
+
+		</div>
+	</main>
+
+	<footer class="footer">
+		<div class="footer-content">
+			<h3>Mapalo Mukuka</h3>
+			<ul class="socials">
+				<li><a href="#">GitHub</a></li>
+				<li><a href="#">LinkedIn</a></li>
+				<li><a href="mailto:your-email@example.com">Email</a></li>
+			</ul>
+		</div>
+		<div class="footer-bottom">
+			<p>&copy; 2026 Mapalo Mukuka. All rights reserved.</p>
+		</div>
+	</footer>
+
+	<script>
+		// --- Scroll Animations ---
+		const observer = new IntersectionObserver((entries) => {
+			entries.forEach((entry) => {
+				if (entry.isIntersecting) {
+					entry.target.classList.add('show');
+					observer.unobserve(entry.target); 
+				}
+			});
+		}, { threshold: 0.1 });
+
+		document.querySelectorAll('.hidden').forEach((el) => observer.observe(el));
+
+		// --- Portfolio Filter Logic ---
+		const filterButtons = document.querySelectorAll('.filter-btn');
+		const cards = document.querySelectorAll('.gallery-container .project-card');
+
+		filterButtons.forEach(button => {
+			button.addEventListener('click', () => {
+				// Manage button UI highlight states
+				filterButtons.forEach(btn => btn.classList.remove('active'));
+				button.classList.add('active');
+
+				const target = button.getAttribute('data-target');
+
+				cards.forEach(card => {
+					// Handle filtering visibility animations
+					const category = card.getAttribute('data-category');
+					if (target === 'all' || category === target) {
+						card.style.display = 'block';
+						// Small timeout lets browser register display switch before applying fade class
+						setTimeout(() => card.classList.add('show'), 10);
+					} else {
+						card.style.display = 'none';
+						card.classList.remove('show');
+					}
+				});
+			});
+		});
+	</script>
+</body>
+</html>

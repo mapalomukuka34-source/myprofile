@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>My Portfolio</title>
+	<link rel="stylesheet" type="text/css" href="style.css">
+</head>
+<body>
+
+	<nav class="navbar">
+		<ul>
+			<li><a href="index.html">Home</a></li>
+			<li><a href="projects.html">Projects</a></li>
+			<li><a href="Contact.html">Contact</a></li>
+			<li><a href="about.html">About</a></li>
+		</ul>
+	</nav>
+
+	<header class="main">
+		<img src="a.png" class="hero" alt="Mapalo Mukuka">
+		<div class="hero-content">
+			<h1>Mapalo Mukuka</h1>
+			<h3>Full Stack Web Developer</h3>
+			<p>I am a passionate full stack developer with a strong foundation in HTML, CSS, JavaScript, PHP, and MySQL. I enjoy building responsive, user-friendly applications and solving real-world problems through clean, efficient code. I am continuously learning and improving my skills to stay up to date with modern technologies. My goal is to create reliable, scalable solutions and grow as a developer while contributing to impactful projects.</p>
+
+			<a href="#projects" class="btn">View My Work</a>
+		</div>
+	</header>
+
+	<section class="mastery hidden" id="skills">
+		<h1>Technical Mastery</h1>
+		<div class="skills">
+			<div class="skill-box">
+				<img src="html.jpeg" alt="HTML">
+			</div>
+			<div class="skill-box">
+				<img src="Css.jpeg" alt="CSS">
+			</div>
+			<div class="skill-box">
+				<img src="js.jpeg" alt="JavaScript">
+			</div>
+			<div class="skill-box">
+				<img src="php.jpeg" alt="PHP">
+			</div>
+			<div class="skill-box">
+				<img src="sql.jpeg" alt="MySQL">
+			</div>
+		</div>
+	</section>
+
+	<section id="projects" class="projects-section">
+		<h1>Featured Projects</h1>
+		
+		<div class="project-container">
+			
+			<div class="project-card hidden">
+				<div class="project-img placeholder-img">App Screenshot</div>
+				<div class="project-info">
+					<h3>Health System App</h3>
+					<p>A mobile application built with React Native and Supabase for real-time employee attendance tracking and QR code scanning.</p>
+					<a href="#" class="btn-small">View Details</a>
+				</div>
+			</div>
+
+			<div class="project-card hidden">
+				<div class="project-img placeholder-img">Luanshya Squad Logo</div>
+				<div class="project-info">
+					<h3>Digital Calculator</h3>
+					<p>Complete brand identity design, including custom logo creation and digital merchandise mockups.</p>
+					<a href="#" class="btn-small">View Details</a>
+				</div>
+			</div>
+
+			<div class="project-card hidden">
+				<div class="project-img placeholder-img">Mashmawels Logo</div>
+				<div class="project-info">
+					<h3>Login Form</h3>
+					<p>Visual identity and primary logo development for an emerging fashion brand.</p>
+					<a href="#" class="btn-small">View Details</a>
+				</div>
+			</div>
+
+		</div>
+	</section>
+
+	<footer class="footer">
+		<div class="footer-content">
+			<h3>Mapalo Mukuka</h3>
+			<p>Full Stack Developer</p>
+			<ul class="socials">
+				<li><a href="#">GitHub</a></li>
+				<li><a href="#">LinkedIn</a></li>
+				<li><a href="mailto:your-email@example.com">Email</a></li>
+			</ul>
+		</div>
+		<div class="footer-bottom">
+			<p>&copy; 2026 Mapalo Mukuka. All rights reserved.</p>
+		</div>
+	</footer>
+
+	<script>
+		const observer = new IntersectionObserver((entries) => {
+			entries.forEach((entry) => {
+				if (entry.isIntersecting) {
+					entry.target.classList.add('show');
+					observer.unobserve(entry.target); 
+				}
+			});
+		}, {
+			threshold: 0.1 
+		});
+
+		const hiddenElements = document.querySelectorAll('.hidden');
+		hiddenElements.forEach((el) => observer.observe(el));
+	</script>
+</body>
+</html>
